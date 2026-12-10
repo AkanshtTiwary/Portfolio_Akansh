@@ -115,8 +115,8 @@ export function EngineeringPlayground() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 border-b border-[#242424] pb-6 sm:flex-row sm:items-end">
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#C5F946]">
-              05 // Interactive Simulation
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#C5F946]">
+              05 · Interactive Simulation
             </p>
             <h2 className="mt-2 font-display text-3xl font-bold text-[#F1EFE7] sm:text-4xl">
               Engineering Playground
@@ -135,8 +135,8 @@ export function EngineeringPlayground() {
                     setMode(tab);
                     setActiveStage(-1);
                   }}
-                  className={`relative px-3.5 py-1.5 font-mono text-xs uppercase tracking-wider transition-colors ${
-                    active ? 'text-[#0C0C0C] font-semibold' : 'text-[#A3A3A3] hover:text-[#F1EFE7]'
+                  className={`relative px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                    active ? 'text-[#0C0C0C] font-semibold' : 'text-[#B4B4BE] hover:text-[#F4F3EE]'
                   }`}
                 >
                   {active && (
@@ -211,7 +211,7 @@ export function EngineeringPlayground() {
                 <button
                   type="button"
                   onClick={() => runTransfer(150, false)}
-                  className="inline-flex items-center gap-2 bg-[#C5F946] px-3.5 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#0C0C0C]"
+                  className="inline-flex items-center gap-2 bg-[#C5F946] px-4 py-2 text-xs font-semibold text-[#0C0C0C]"
                 >
                   <Play className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Transfer 150 ({currentKey})</span>

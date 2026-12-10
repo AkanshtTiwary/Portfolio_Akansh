@@ -71,7 +71,7 @@ export function Navbar() {
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
         <Link
           to="/"
-          className="group flex items-center gap-2.5 font-mono text-sm font-semibold tracking-wider text-[#F1EFE7]"
+          className="group flex items-center gap-2.5 font-display text-sm font-semibold tracking-tight text-[#F4F3EE]"
           aria-label="Akansh Tiwary — Home"
         >
           <span className="h-2.5 w-2.5 rounded-full bg-[#C5F946] transition-transform group-hover:scale-125" />
@@ -87,8 +87,8 @@ export function Navbar() {
                 key={item.id}
                 type="button"
                 onClick={() => handleNavClick(item.id)}
-                className={`relative px-3 py-1.5 font-mono text-xs uppercase tracking-wider transition-colors ${
-                  isActive ? 'text-[#C5F946]' : 'text-[#A3A3A3] hover:text-[#F1EFE7]'
+                className={`relative px-3.5 py-1.5 text-sm font-medium transition-colors ${
+                  isActive ? 'text-[#C5F946]' : 'text-[#B4B4BE] hover:text-[#F4F3EE]'
                 }`}
               >
                 {item.label}
@@ -108,7 +108,7 @@ export function Navbar() {
         <div className="flex items-center gap-3">
           <Link
             to="/resume"
-            className="inline-flex items-center gap-2 border border-[#C5F946] bg-[#C5F946]/10 px-3.5 py-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#C5F946] transition-colors hover:bg-[#C5F946] hover:text-[#0C0C0C]"
+            className="inline-flex items-center gap-2 border border-[#C5F946] bg-[#C5F946]/10 px-4 py-2 text-xs font-semibold text-[#C5F946] transition-colors hover:bg-[#C5F946] hover:text-[#0C0C0C]"
           >
             <FileText className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Resume</span>
@@ -149,7 +149,7 @@ export function Navbar() {
                   <button
                     type="button"
                     onClick={() => handleNavClick(item.id)}
-                    className={`flex w-full items-center justify-between px-3 py-3 text-left font-mono text-xs uppercase tracking-wider ${
+                    className={`flex w-full items-center justify-between px-3 py-3 text-left text-sm font-medium ${
                       isActive ? 'bg-[#C5F946]/10 text-[#C5F946]' : 'text-[#D4D4D4] hover:bg-[#1C1C1C]'
                     }`}
                   >

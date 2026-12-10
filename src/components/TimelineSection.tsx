@@ -6,8 +6,8 @@ export function TimelineSection() {
     <section id="experience" className="border-b border-[#242424] bg-[#0F0F0F] py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="border-b border-[#242424] pb-8">
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#C5F946]">
-            04 // Education, Leadership &amp; Credentials
+          <p className="text-xs font-semibold uppercase tracking-widest text-[#C5F946]">
+            04 · Education, Leadership &amp; Credentials
           </p>
           <h2 className="mt-3 font-display text-3xl font-bold text-[#F1EFE7] sm:text-4xl">
             Background &amp; Verified Certifications
@@ -41,14 +41,14 @@ export function TimelineSection() {
                   <h3 className="mt-3 font-display text-lg font-semibold text-[#F1EFE7]">
                     {item.title}
                   </h3>
-                  <p className="mt-1 text-xs text-[#A3A3A3]">
+                  <p className="mt-1 text-sm text-[#B2B2BC]">
                     {item.organization}
                     {item.location ? ` • ${item.location}` : ''}
                   </p>
 
                   <ul className="mt-4 space-y-2">
                     {item.details.map((d) => (
-                      <li key={d} className="text-sm leading-relaxed text-[#B8B8B8]">
+                      <li key={d} className="text-sm leading-relaxed text-[#D0D0D8]">
                         {d}
                       </li>
                     ))}
@@ -68,7 +68,7 @@ export function TimelineSection() {
                 {CERTIFICATES.map((cert) => (
                   <div key={cert.title} className="py-4 first:pt-0 last:pb-0">
                     <p className="font-display text-sm font-semibold text-[#F1EFE7]">{cert.title}</p>
-                    <p className="mt-1 text-xs text-[#A3A3A3]">
+                    <p className="mt-1 text-sm text-[#B2B2BC]">
                       {cert.issuer} • <span className="font-mono">{cert.date}</span>
                     </p>
                     {(cert.credentialId || cert.verifyNote) && (

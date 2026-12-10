@@ -9,14 +9,14 @@ export function SkillsSection() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-3 border-b border-[#242424] pb-6 sm:flex-row sm:items-end">
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#C5F946]">
-              02 // Stack
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#C5F946]">
+              02 · Stack
             </p>
             <h2 className="mt-2 font-display text-3xl font-bold text-[#F1EFE7] sm:text-4xl">
               Core Engineering Stack
             </h2>
           </div>
-          <p className="font-mono text-xs text-[#8E8E8E]">
+          <p className="text-sm text-[#B2B2BC]">
             Linked directly to shipped projects.
           </p>
         </div>
@@ -38,7 +38,7 @@ export function SkillsSection() {
                   {group.items.map((skill) => (
                     <li
                       key={skill}
-                      className="border border-[#2C2C2C] bg-[#1B1B1B] px-2.5 py-1 font-mono text-xs text-[#E4E4E4]"
+                      className="border border-[#2C2C2C] bg-[#1B1B1B] px-2.5 py-1 text-xs font-medium text-[#E4E4EA]"
                     >
                       {skill}
                     </li>

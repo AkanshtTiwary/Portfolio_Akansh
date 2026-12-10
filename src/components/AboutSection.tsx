@@ -25,8 +25,8 @@ export function AboutSection() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#C5F946]">
-              01 // About
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#C5F946]">
+              01 · About
             </p>
             <h2 className="mt-3 font-display text-3xl font-bold text-[#F1EFE7] sm:text-4xl">
               {PROFILE.about.lead}
@@ -55,7 +55,7 @@ export function AboutSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.3 }}
                 transition={{ duration: 0.35, delay: idx * 0.05 }}
-                className="text-base leading-relaxed text-[#C4C4C4]"
+                className="text-base leading-relaxed text-[#D0D0D8]"
               >
                 {para}
               </motion.p>
@@ -76,7 +76,7 @@ export function AboutSection() {
                   <h3 className="mt-1.5 font-display text-base font-semibold text-[#F1EFE7]">
                     {item.title}
                   </h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#9A9A9A]">{item.body}</p>
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#B2B2BC]">{item.body}</p>
                 </motion.div>
               ))}
             </div>

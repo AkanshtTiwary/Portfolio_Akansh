@@ -10,15 +10,15 @@ export function ProjectsSection() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-3 border-b border-[#242424] pb-6 sm:flex-row sm:items-end">
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#C5F946]">
-              03 // Featured Work
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#C5F946]">
+              03 · Featured Work
             </p>
             <h2 className="mt-2 font-display text-3xl font-bold text-[#F1EFE7] sm:text-4xl">
               Selected Case Studies
             </h2>
           </div>
-          <p className="font-mono text-xs text-[#8E8E8E]">
-            Scan highlights here • Click any project for full architecture
+          <p className="text-sm text-[#B2B2BC]">
+            Scan highlights here — click any project for full architecture.
           </p>
         </div>
 
@@ -49,11 +49,11 @@ export function ProjectsSection() {
                     {project.title}
                   </Link>
                 </h3>
-                <p className="mt-1.5 text-sm text-[#A8A8A8]">{project.subtitle}</p>
+                <p className="mt-1.5 text-sm leading-relaxed text-[#B8B8C4]">{project.subtitle}</p>
 
                 <ul className="mt-4 space-y-2">
                   {project.highlights.slice(0, 3).map((item) => (
-                    <li key={item} className="flex items-start gap-2 text-xs leading-relaxed text-[#D4D4D4]">
+                    <li key={item} className="flex items-start gap-2.5 text-sm leading-relaxed text-[#DCDCE2]">
                       <span className="mt-1.5 h-1.5 w-1.5 shrink-0 bg-[#C5F946]" aria-hidden="true" />
                       <span>{item}</span>
                     </li>
@@ -75,7 +75,7 @@ export function ProjectsSection() {
               <div className="mt-6 flex flex-wrap items-center gap-2.5 border-t border-[#242424] pt-4">
                 <Link
                   to={`/projects/${project.slug}`}
-                  className="inline-flex items-center gap-2 bg-[#F1EFE7] px-3.5 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#0C0C0C] transition-colors hover:bg-[#C5F946]"
+                  className="inline-flex items-center gap-2 bg-[#F4F3EE] px-4 py-2 text-xs font-semibold text-[#0C0C0C] transition-colors hover:bg-[#C5F946]"
                 >
                   <span>Case Study</span>
                   <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />

@@ -25,8 +25,8 @@ export function ContactFooter() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 border border-[#262626] bg-[#121212] p-6 sm:p-10 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-7">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#C5F946]">
-              06 // Contact
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#C5F946]">
+              06 · Contact
             </p>
             <h2 className="mt-3 font-display text-3xl font-bold text-[#F1EFE7] sm:text-4xl">
               Open to Backend, Full-Stack &amp; AI Roles
@@ -40,7 +40,7 @@ export function ContactFooter() {
             <div className="flex flex-wrap items-center gap-2">
               <a
                 href={`mailto:${PROFILE.email}`}
-                className="inline-flex flex-1 items-center justify-center gap-2 bg-[#C5F946] px-5 py-3.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#0C0C0C] transition-transform hover:-translate-y-0.5"
+                className="inline-flex flex-1 items-center justify-center gap-2 bg-[#C5F946] px-5 py-3.5 text-sm font-semibold text-[#0C0C0C] transition-transform hover:-translate-y-0.5"
               >
                 <Mail className="h-4 w-4" aria-hidden="true" />
                 <span>Email Akansh</span>

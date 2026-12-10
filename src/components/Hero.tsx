@@ -56,7 +56,7 @@ export function Hero() {
                 className="h-12 w-12 shrink-0 border border-[#C5F946]/60 object-cover object-top"
               />
               <div>
-                <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#C5F946]">
+                <p className="text-sm font-semibold text-[#C5F946]">
                   {PROFILE.name} — {PROFILE.role}
                 </p>
                 <div className="mt-1 inline-flex items-center gap-2">
@@ -64,16 +64,16 @@ export function Hero() {
                     <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#C5F946] opacity-75" />
                     <span className="relative inline-flex h-2 w-2 rounded-full bg-[#C5F946]" />
                   </span>
-                  <span className="font-mono text-[11px] text-[#B8B8B8]">{PROFILE.status}</span>
+                  <span className="text-xs text-[#C8C8D2]">{PROFILE.status}</span>
                 </div>
               </div>
             </div>
 
-            <h1 className="mt-3 font-display text-4xl font-bold leading-[1.08] tracking-tight text-[#F1EFE7] sm:text-5xl lg:text-[3.25rem]">
+            <h1 className="mt-3 font-display text-3xl font-bold leading-[1.15] tracking-tight text-[#F4F3EE] sm:text-5xl">
               {PROFILE.headline}
             </h1>
 
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-[#B5B5B5]">
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-[#C4C4CE]">
               {PROFILE.heroIntro}
             </p>
 
@@ -83,7 +83,7 @@ export function Hero() {
                 href="#projects"
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.98 }}
-                className="inline-flex items-center gap-2 bg-[#C5F946] px-5 py-3 font-mono text-xs font-semibold uppercase tracking-wider text-[#0C0C0C]"
+                className="inline-flex items-center gap-2 bg-[#C5F946] px-5 py-3 text-sm font-semibold text-[#0C0C0C]"
               >
                 <span>Case Studies</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -92,7 +92,7 @@ export function Hero() {
               <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }}>
                 <Link
                   to="/resume"
-                  className="inline-flex items-center gap-2 border border-[#343434] bg-[#151515] px-5 py-3 font-mono text-xs font-semibold uppercase tracking-wider text-[#F1EFE7] transition-colors hover:border-[#C5F946] hover:text-[#C5F946]"
+                  className="inline-flex items-center gap-2 border border-[#343434] bg-[#151515] px-5 py-3 text-sm font-semibold text-[#F4F3EE] transition-colors hover:border-[#C5F946] hover:text-[#C5F946]"
                 >
                   <FileText className="h-4 w-4" aria-hidden="true" />
                   <span>Resume</span>
@@ -164,8 +164,8 @@ export function Hero() {
                         role="tab"
                         aria-selected={active}
                         onClick={() => setSelectedSlug(tab.slug)}
-                        className={`relative px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider transition-colors ${
-                          active ? 'text-[#0C0C0C] font-semibold' : 'text-[#A3A3A3] hover:text-[#F1EFE7]'
+                        className={`relative px-3 py-1.5 text-xs font-medium transition-colors ${
+                          active ? 'text-[#0C0C0C] font-semibold' : 'text-[#B4B4BE] hover:text-[#F4F3EE]'
                         }`}
                       >
                         {active && (
