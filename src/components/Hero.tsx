@@ -47,17 +47,27 @@ export function Hero() {
         <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Left Column: Immediate Recruiter-First Identity */}
           <div className="lg:col-span-6">
-            <div className="mb-6 inline-flex items-center gap-2.5 border border-[#2C2C2C] bg-[#141414] px-3 py-1.5">
-              <span className="relative flex h-2 w-2" aria-hidden="true">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#C5F946] opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#C5F946]" />
-              </span>
-              <span className="font-mono text-xs text-[#D4D4D4]">{PROFILE.status}</span>
+            <div className="mb-5 flex items-center gap-3.5">
+              <img
+                src="/akansh-portrait.jpg"
+                alt="Akansh Tiwary"
+                width={48}
+                height={48}
+                className="h-12 w-12 shrink-0 border border-[#C5F946]/60 object-cover object-top"
+              />
+              <div>
+                <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#C5F946]">
+                  {PROFILE.name} — {PROFILE.role}
+                </p>
+                <div className="mt-1 inline-flex items-center gap-2">
+                  <span className="relative flex h-2 w-2" aria-hidden="true">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#C5F946] opacity-75" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-[#C5F946]" />
+                  </span>
+                  <span className="font-mono text-[11px] text-[#B8B8B8]">{PROFILE.status}</span>
+                </div>
+              </div>
             </div>
-
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#C5F946]">
-              {PROFILE.name} — {PROFILE.role}
-            </p>
 
             <h1 className="mt-3 font-display text-4xl font-bold leading-[1.08] tracking-tight text-[#F1EFE7] sm:text-5xl lg:text-[3.25rem]">
               {PROFILE.headline}

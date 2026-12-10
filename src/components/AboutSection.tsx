@@ -31,6 +31,20 @@ export function AboutSection() {
             <h2 className="mt-3 font-display text-3xl font-bold text-[#F1EFE7] sm:text-4xl">
               {PROFILE.about.lead}
             </h2>
+            <div className="mt-6 border border-[#282828] bg-[#131313] p-2">
+              <div className="overflow-hidden">
+                <img
+                  src="/akansh-portrait.jpg"
+                  alt="Portrait of Akansh Tiwary"
+                  loading="lazy"
+                  className="aspect-[4/5] w-full object-cover object-top transition-transform duration-500 hover:scale-[1.02]"
+                />
+              </div>
+              <div className="flex items-center justify-between px-1 pt-2.5 pb-1 font-mono text-[11px] text-[#8E8E8E]">
+                <span>{PROFILE.name}</span>
+                <span className="text-[#C5F946]">{PROFILE.location}</span>
+              </div>
+            </div>
           </div>
 
           <div className="space-y-4 lg:col-span-8">
