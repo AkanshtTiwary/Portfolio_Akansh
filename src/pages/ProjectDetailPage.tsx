@@ -16,12 +16,12 @@ export function ProjectDetailPage() {
 
   if (!project) {
     return (
-      <main id="main-content" className="mx-auto max-w-4xl px-4 py-24 text-center sm:px-6">
-        <p className="font-mono text-xs uppercase tracking-widest text-[#C5F946]">404 // Not Found</p>
-        <h1 className="mt-3 font-display text-3xl font-bold text-[#F1EFE7]">Case Study Not Found</h1>
+      <main id="main-content" className="mx-auto max-w-[1200px] bg-black px-5 py-24 text-center text-white sm:px-8">
+        <p className="font-mono text-[13px] text-[#CFF56A]">404</p>
+        <h1 className="mt-3 font-display text-3xl font-bold text-white">Case Study Not Found</h1>
         <Link
           to="/"
-          className="mt-6 inline-flex items-center gap-2 bg-[#C5F946] px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#0C0C0C]"
+          className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#CFF56A] px-5 py-2.5 text-sm font-medium text-[#161616]"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           <span>Back to Portfolio</span>
@@ -33,36 +33,33 @@ export function ProjectDetailPage() {
   const nextProject = PROJECTS[(projectIndex + 1) % PROJECTS.length];
 
   return (
-    <main id="main-content" className="border-b border-[#242424] py-12 sm:py-20">
-      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+    <main id="main-content" className="bg-black py-14 text-white lg:py-24">
+      <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
         <Link
           to="/#projects"
-          className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#9A9A9A] hover:text-[#C5F946]"
+          className="inline-flex items-center gap-2 text-sm font-medium text-[#A1A1AA] hover:text-[#CFF56A]"
         >
-          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>All Case Studies</span>
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          <span>All selected work</span>
         </Link>
 
         {/* Header */}
-        <header className="mt-6 border-b border-[#242424] pb-8">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="border border-[#C5F946]/40 bg-[#C5F946]/10 px-2.5 py-0.5 font-mono text-xs uppercase tracking-wider text-[#C5F946]">
-              {project.category}
-            </span>
-            <span className="font-mono text-xs text-[#8E8E8E]">{project.timeline}</span>
-          </div>
+        <header className="mt-6 border-b border-white/15 pb-8">
+          <p className="font-mono text-[13px] text-[#CFF56A]">
+            {project.category} · {project.timeline}
+          </p>
 
-          <h1 className="mt-4 font-display text-3xl font-bold text-[#F1EFE7] sm:text-5xl">
+          <h1 className="mt-3 font-display text-3xl font-bold text-white sm:text-5xl">
             {project.title}
           </h1>
-          <p className="mt-3 max-w-3xl text-base text-[#B8B8B8] sm:text-lg">{project.subtitle}</p>
+          <p className="mt-3 max-w-[65ch] text-lg text-[#A1A1AA]">{project.subtitle}</p>
 
-          <div className="mt-6 flex flex-wrap items-center gap-3">
+          <div className="mt-6 flex flex-wrap items-center gap-4">
             <a
               href={project.repoUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 bg-[#C5F946] px-4 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#0C0C0C]"
+              className="inline-flex items-center gap-2 rounded-full bg-[#CFF56A] px-5 py-2.5 text-sm font-medium text-[#161616] hover:bg-white"
             >
               <GitHubIcon className="h-4 w-4" />
               <span>View Repository</span>
@@ -72,7 +69,7 @@ export function ProjectDetailPage() {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 border border-[#343434] bg-[#161616] px-4 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#F1EFE7] hover:border-[#C5F946] hover:text-[#C5F946]"
+                className="inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-2.5 text-sm font-medium text-white hover:border-[#CFF56A] hover:text-[#CFF56A]"
               >
                 <ExternalLink className="h-4 w-4" aria-hidden="true" />
                 <span>Open Live Demo</span>
@@ -81,7 +78,7 @@ export function ProjectDetailPage() {
           </div>
         </header>
 
-        {/* Architecture Diagram */}
+        {/* Interactive Architecture Diagram */}
         <section aria-label="System Architecture" className="mt-10">
           <ArchitectureDiagram
             title={project.diagram.title}
@@ -90,34 +87,51 @@ export function ProjectDetailPage() {
           />
         </section>
 
+        {/* Live Deployment Screenshots (if present) */}
+        {project.screenshots && project.screenshots.length > 0 && (
+          <section aria-label="Live Deployment Screenshots" className="mt-12">
+            <h2 className="font-display text-2xl font-bold text-white">Live Deployment</h2>
+            <div className="mt-4 grid gap-6 md:grid-cols-2">
+              {project.screenshots.map((shot) => (
+                <figure key={shot.src} className="border border-white/15 bg-[#0A0A0A] p-2">
+                  <img
+                    src={shot.src}
+                    alt={shot.alt}
+                    loading="lazy"
+                    className="aspect-[16/9] w-full object-cover object-top"
+                  />
+                  <figcaption className="px-2 pt-2 text-sm text-[#A1A1AA]">{shot.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* Problem / Solution / Contribution */}
-        <section className="mt-10 grid gap-6 md:grid-cols-3">
-          <div className="border border-[#262626] bg-[#131313] p-6">
-            <h2 className="font-mono text-xs uppercase tracking-wider text-[#C5F946]">Problem</h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#C4C4C4]">{project.problem}</p>
+        <section className="mt-12 grid gap-8 border-t border-white/15 pt-10 md:grid-cols-3">
+          <div>
+            <h2 className="font-display text-lg font-bold text-white">Problem</h2>
+            <p className="mt-2 max-w-[65ch] text-[#A1A1AA]">{project.problem}</p>
           </div>
-          <div className="border border-[#262626] bg-[#131313] p-6">
-            <h2 className="font-mono text-xs uppercase tracking-wider text-[#C5F946]">Solution</h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#C4C4C4]">{project.solution}</p>
+          <div>
+            <h2 className="font-display text-lg font-bold text-white">What I built</h2>
+            <p className="mt-2 max-w-[65ch] text-[#A1A1AA]">{project.solution}</p>
           </div>
-          <div className="border border-[#262626] bg-[#131313] p-6">
-            <h2 className="font-mono text-xs uppercase tracking-wider text-[#C5F946]">My Contribution</h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#C4C4C4]">{project.contribution}</p>
+          <div>
+            <h2 className="font-display text-lg font-bold text-white">Key decision</h2>
+            <p className="mt-2 max-w-[65ch] text-[#A1A1AA]">{project.contribution}</p>
           </div>
         </section>
 
         {/* Technical Deep Dive */}
-        <section className="mt-12 space-y-6">
-          <h2 className="font-display text-2xl font-bold text-[#F1EFE7]">Engineering Deep Dive</h2>
+        <section className="mt-12 space-y-8 border-t border-white/15 pt-10">
+          <h2 className="font-display text-2xl font-bold text-white">Engineering Deep Dive</h2>
           {project.deepDive.map((block) => (
-            <div key={block.title} className="border border-[#262626] bg-[#121212] p-6">
-              <h3 className="font-display text-lg font-semibold text-[#F1EFE7]">{block.title}</h3>
-              <ul className="mt-4 space-y-2.5">
+            <div key={block.title}>
+              <h3 className="font-display text-lg font-semibold text-white">{block.title}</h3>
+              <ul className="mt-3 max-w-[65ch] list-disc space-y-2 pl-5 text-[#A1A1AA]">
                 {block.points.map((pt) => (
-                  <li key={pt} className="flex items-start gap-2.5 text-sm leading-relaxed text-[#BDBDBD]">
-                    <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-[#C5F946]" aria-hidden="true" />
-                    <span>{pt}</span>
-                  </li>
+                  <li key={pt}>{pt}</li>
                 ))}
               </ul>
             </div>
@@ -125,41 +139,33 @@ export function ProjectDetailPage() {
         </section>
 
         {/* Stack & Outcomes */}
-        <section className="mt-12 grid gap-6 md:grid-cols-2">
-          <div className="border border-[#262626] bg-[#131313] p-6">
-            <h2 className="font-mono text-xs uppercase tracking-wider text-[#C5F946]">Tech Stack</h2>
-            <div className="mt-4 flex flex-wrap gap-2">
+        <section className="mt-12 grid gap-8 border-t border-white/15 pt-10 md:grid-cols-2">
+          <div>
+            <h2 className="font-display text-lg font-bold text-white">Tech Stack</h2>
+            <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
               {project.stack.map((tech) => (
-                <span
-                  key={tech}
-                  className="border border-[#2E2E2E] bg-[#1B1B1B] px-3 py-1 font-mono text-xs text-[#E4E4E4]"
-                >
-                  {tech}
+                <span key={tech} className="font-mono text-[13px] text-[#A1A1AA]">
+                  #{tech}
                 </span>
               ))}
             </div>
           </div>
-          <div className="border border-[#262626] bg-[#131313] p-6">
-            <h2 className="font-mono text-xs uppercase tracking-wider text-[#C5F946]">Verified Outcomes</h2>
-            <ul className="mt-4 space-y-2.5">
+          <div>
+            <h2 className="font-display text-lg font-bold text-white">Verified Outcomes</h2>
+            <ul className="mt-3 max-w-[65ch] list-disc space-y-2 pl-5 text-[#A1A1AA]">
               {project.outcomes.map((o) => (
-                <li key={o} className="flex items-start gap-2.5 text-sm text-[#D4D4D4]">
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-[#C5F946]" aria-hidden="true" />
-                  <span>{o}</span>
-                </li>
+                <li key={o}>{o}</li>
               ))}
             </ul>
           </div>
         </section>
 
         {/* Next Case Study */}
-        <div className="mt-14 flex items-center justify-between border-t border-[#242424] pt-8">
-          <span className="font-mono text-xs uppercase tracking-wider text-[#8E8E8E]">
-            Next Case Study
-          </span>
+        <div className="mt-14 flex items-center justify-between border-t border-white/15 pt-8">
+          <span className="text-sm text-[#A1A1AA]">Next Case Study</span>
           <Link
             to={`/projects/${nextProject.slug}`}
-            className="inline-flex items-center gap-2 font-display text-lg font-semibold text-[#F1EFE7] hover:text-[#C5F946]"
+            className="inline-flex items-center gap-2 font-display text-lg font-semibold text-white hover:text-[#CFF56A]"
           >
             <span>{nextProject.title}</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />

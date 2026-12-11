@@ -1,19 +1,17 @@
 import { Hero } from '../components/Hero';
+import { ProjectsSection } from '../components/ProjectsSection';
 import { AboutSection } from '../components/AboutSection';
 import { SkillsSection } from '../components/SkillsSection';
-import { ProjectsSection } from '../components/ProjectsSection';
-import { TimelineSection } from '../components/TimelineSection';
-import { EngineeringPlayground } from '../components/EngineeringPlayground';
+import { LanguagesSection } from '../components/LanguagesSection';
 
 export function HomePage() {
   return (
     <main id="main-content">
       <Hero />
+      <ProjectsSection />
       <AboutSection />
       <SkillsSection />
-      <ProjectsSection />
-      <TimelineSection />
-      <EngineeringPlayground />
+      <LanguagesSection />
     </main>
   );
 }

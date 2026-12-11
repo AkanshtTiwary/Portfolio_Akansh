@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Printer } from 'lucide-react';
-import { CERTIFICATES, PROFILE, PROJECTS, SKILL_GROUPS, TIMELINE } from '../data/portfolio';
+import { CERTIFICATES, LANGUAGES, PROFILE, PROJECTS, SKILL_GROUPS, TIMELINE } from '../data/portfolio';
 
 export function ResumePage() {
   useEffect(() => {
@@ -9,21 +9,21 @@ export function ResumePage() {
   }, []);
 
   return (
-    <main id="main-content" className="py-10 sm:py-16">
+    <main id="main-content" className="bg-black py-10 text-white sm:py-16 print:bg-white print:text-black">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <div className="no-print mb-6 flex flex-wrap items-center justify-between gap-4">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#9A9A9A] hover:text-[#C5F946]"
+            className="inline-flex items-center gap-2 text-sm font-medium text-[#A1A1AA] hover:text-[#CFF56A]"
           >
-            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             <span>Back to Portfolio</span>
           </Link>
 
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex items-center gap-2 bg-[#C5F946] px-4 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#0C0C0C]"
+            className="inline-flex items-center gap-2 rounded-full bg-[#CFF56A] px-5 py-2.5 text-sm font-medium text-[#161616] hover:bg-white"
           >
             <Printer className="h-4 w-4" aria-hidden="true" />
             <span>Print / Save as PDF</span>
@@ -31,15 +31,15 @@ export function ResumePage() {
         </div>
 
         {/* Clean Printable Resume Sheet */}
-        <article className="border border-[#2A2A2A] bg-[#141414] p-6 sm:p-10 print:border-0 print:bg-white print:p-0 print:text-black">
-          <header className="border-b border-[#2A2A2A] pb-5 print:border-gray-300">
-            <h1 className="font-display text-3xl font-bold text-[#F1EFE7] print:text-black">
+        <article className="border border-white/15 bg-[#0A0A0A] p-6 text-white sm:p-10 print:border-0 print:bg-white print:p-0 print:text-black">
+          <header className="border-b border-white/15 pb-5 print:border-gray-300">
+            <h1 className="font-display text-3xl font-bold text-white print:text-black">
               {PROFILE.name}
             </h1>
-            <p className="mt-1 font-mono text-xs text-[#C5F946] print:text-gray-700">
+            <p className="mt-1 text-sm font-medium text-[#CFF56A] print:text-gray-700">
               {PROFILE.role} • {PROFILE.location}
             </p>
-            <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 font-mono text-xs text-[#B5B5B5] print:text-gray-700">
+            <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 font-mono text-[13px] text-[#A1A1AA] print:text-gray-700">
               <span>Email: {PROFILE.email}</span>
               <span>GitHub: github.com/AkanshtTiwary</span>
               <span>LinkedIn: linkedin.com/in/akansh-tiwary2526</span>
@@ -48,13 +48,13 @@ export function ResumePage() {
 
           {/* Skills */}
           <section className="mt-6">
-            <h2 className="font-mono text-xs uppercase tracking-widest text-[#C5F946] print:text-black print:font-bold">
+            <h2 className="font-display text-sm font-bold uppercase tracking-wider text-[#CFF56A] print:text-black">
               Technical Skills
             </h2>
-            <div className="mt-3 space-y-1.5 text-sm text-[#D4D4D4] print:text-gray-800">
+            <div className="mt-3 space-y-1.5 text-sm text-[#D4D4D8] print:text-gray-800">
               {SKILL_GROUPS.map((g) => (
                 <p key={g.id}>
-                  <strong className="text-[#F1EFE7] print:text-black">{g.category}:</strong>{' '}
+                  <strong className="text-white print:text-black">{g.category}:</strong>{' '}
                   {g.items.join(', ')}
                 </p>
               ))}
@@ -63,26 +63,26 @@ export function ResumePage() {
 
           {/* Projects */}
           <section className="mt-7">
-            <h2 className="font-mono text-xs uppercase tracking-widest text-[#C5F946] print:text-black print:font-bold">
+            <h2 className="font-display text-sm font-bold uppercase tracking-wider text-[#CFF56A] print:text-black">
               Engineering Projects
             </h2>
             <div className="mt-3 space-y-5">
               {PROJECTS.map((proj) => (
                 <div key={proj.slug}>
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h3 className="font-display text-base font-bold text-[#F1EFE7] print:text-black">
+                    <h3 className="font-display text-base font-bold text-white print:text-black">
                       {proj.title}
                     </h3>
-                    <span className="font-mono text-xs text-[#8E8E8E] print:text-gray-600">
+                    <span className="font-mono text-[13px] text-[#A1A1AA] print:text-gray-600">
                       {proj.timeline}
                     </span>
                   </div>
-                  <ul className="mt-1.5 list-disc space-y-1 pl-5 text-xs leading-relaxed text-[#C4C4C4] print:text-gray-800">
+                  <ul className="mt-1.5 list-disc space-y-1 pl-5 text-sm leading-relaxed text-[#D4D4D8] print:text-gray-800">
                     {proj.highlights.map((h) => (
                       <li key={h}>{h}</li>
                     ))}
                   </ul>
-                  <p className="mt-1.5 font-mono text-[11px] text-[#9A9A9A] print:text-gray-600">
+                  <p className="mt-1.5 font-mono text-[13px] text-[#A1A1AA] print:text-gray-600">
                     Stack: {proj.stack.join(', ')}
                   </p>
                 </div>
@@ -92,21 +92,21 @@ export function ResumePage() {
 
           {/* Education & Achievements */}
           <section className="mt-7">
-            <h2 className="font-mono text-xs uppercase tracking-widest text-[#C5F946] print:text-black print:font-bold">
+            <h2 className="font-display text-sm font-bold uppercase tracking-wider text-[#CFF56A] print:text-black">
               Education &amp; Leadership
             </h2>
             <div className="mt-3 space-y-3">
               {TIMELINE.map((t) => (
                 <div key={t.id}>
                   <div className="flex items-baseline justify-between gap-4">
-                    <p className="min-w-0 flex-1 text-sm font-semibold text-[#F1EFE7] print:text-black">
-                      {t.title} — <span className="font-normal">{t.organization}</span>
+                    <p className="min-w-0 flex-1 text-sm font-semibold text-white print:text-black">
+                      {t.title} — <span className="font-normal text-[#A1A1AA] print:text-gray-700">{t.organization}</span>
                     </p>
-                    <span className="shrink-0 font-mono text-xs text-[#8E8E8E] print:text-gray-600">
+                    <span className="shrink-0 font-mono text-[13px] text-[#A1A1AA] print:text-gray-600">
                       {t.period}
                     </span>
                   </div>
-                  <p className="mt-0.5 text-xs text-[#B5B5B5] print:text-gray-700">
+                  <p className="mt-0.5 text-sm text-[#D4D4D8] print:text-gray-700">
                     {t.details.join(' ')}
                   </p>
                 </div>
@@ -116,17 +116,26 @@ export function ResumePage() {
 
           {/* Certificates */}
           <section className="mt-7">
-            <h2 className="font-mono text-xs uppercase tracking-widest text-[#C5F946] print:text-black print:font-bold">
+            <h2 className="font-display text-sm font-bold uppercase tracking-wider text-[#CFF56A] print:text-black">
               Certificates
             </h2>
-            <ul className="mt-2.5 list-disc space-y-1 pl-5 text-xs text-[#C4C4C4] print:text-gray-800">
+            <ul className="mt-2.5 list-disc space-y-1 pl-5 text-sm text-[#D4D4D8] print:text-gray-800">
               {CERTIFICATES.map((c) => (
                 <li key={c.title}>
-                  <strong className="text-[#F1EFE7] print:text-black">{c.title}</strong> — {c.issuer} ({c.date})
+                  <strong className="text-white print:text-black">{c.title}</strong> — {c.issuer} ({c.date})
                   {c.credentialId ? ` [ID: ${c.credentialId}]` : ''}
                 </li>
               ))}
             </ul>
+          </section>
+          {/* Languages */}
+          <section className="mt-7">
+            <h2 className="font-display text-sm font-bold uppercase tracking-wider text-[#CFF56A] print:text-black">
+              Languages
+            </h2>
+            <p className="mt-2 text-sm text-[#D4D4D8] print:text-gray-800">
+              {LANGUAGES.map((l) => (l.level ? `${l.name} (${l.level})` : l.name)).join(' · ')}
+            </p>
           </section>
         </article>
       </div>

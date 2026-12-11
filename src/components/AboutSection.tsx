@@ -1,82 +1,88 @@
 import { motion } from 'motion/react';
-import { PROFILE } from '../data/portfolio';
-
-const PRINCIPLES = [
-  {
-    code: '01',
-    title: 'ACID & Invariants',
-    body: 'Immutable ledgers, idempotency keys, and derived balances over mutable counters.',
-  },
-  {
-    code: '02',
-    title: 'Service Isolation',
-    body: 'Database-per-service boundaries and RabbitMQ event buses for resilient backends.',
-  },
-  {
-    code: '03',
-    title: 'Grounded AI',
-    body: 'Pair deterministic code with LLMs—verified metrics in, strict JSON out.',
-  },
-];
+import { PROFILE, TIMELINE } from '../data/portfolio';
+import VerticalCutReveal from './fancy/VerticalCutReveal';
+import TextHighlighter from './fancy/TextHighlighter';
 
 export function AboutSection() {
   return (
-    <section id="about" className="border-b border-[#242424] py-14 sm:py-20">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#C5F946]">
-              01 · About
-            </p>
-            <h2 className="mt-3 font-display text-3xl font-bold text-[#F1EFE7] sm:text-4xl">
-              {PROFILE.about.lead}
+    <section
+      id="about"
+      className="border-t border-white/10 bg-black py-16 text-white lg:py-[120px]"
+    >
+      <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
+        <div className="grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <p className="text-sm font-medium text-[#CFF56A]">About &amp; experience</p>
+            <h2 className="mt-2 font-display text-3xl font-bold text-white sm:text-4xl">
+              <VerticalCutReveal
+                splitBy="words"
+                staggerDuration={0.04}
+                transition={{ type: 'spring', stiffness: 200, damping: 24 }}
+              >
+                {PROFILE.about.lead}
+              </VerticalCutReveal>
             </h2>
-            <div className="mt-6 border border-[#282828] bg-[#131313] p-2">
-              <div className="overflow-hidden">
-                <img
-                  src="/akansh-portrait.jpg"
-                  alt="Portrait of Akansh Tiwary"
-                  loading="lazy"
-                  className="aspect-[4/5] w-full object-cover object-top transition-transform duration-500 hover:scale-[1.02]"
-                />
-              </div>
-              <div className="flex items-center justify-between px-1 pt-2.5 pb-1 font-mono text-[11px] text-[#8E8E8E]">
-                <span>{PROFILE.name}</span>
-                <span className="text-[#C5F946]">{PROFILE.location}</span>
-              </div>
+            <div className="mt-6 space-y-4">
+              <p className="max-w-[65ch] text-[#A1A1AA]">
+                I focus on the engineering layer where correctness matters most:{' '}
+                <TextHighlighter
+                  highlightColor="#CFF56A"
+                  className="rounded-sm px-1 font-medium text-[#161616]"
+                >
+                  microservice isolation over RabbitMQ
+                </TextHighlighter>{' '}
+                (ServiQ),{' '}
+                <TextHighlighter
+                  highlightColor="#CFF56A"
+                  className="rounded-sm px-1 font-medium text-[#161616]"
+                >
+                  atomic double-entry transactions
+                </TextHighlighter>{' '}
+                in MongoDB (Backend Ledger), and{' '}
+                <TextHighlighter
+                  highlightColor="#CFF56A"
+                  className="rounded-sm px-1 font-medium text-[#161616]"
+                >
+                  hybrid deterministic + LLM pipelines
+                </TextHighlighter>{' '}
+                (1MinSpeaker).
+              </p>
+              <p className="max-w-[65ch] text-[#A1A1AA]">
+                {PROFILE.about.paragraphs[1]}
+              </p>
             </div>
           </div>
 
-          <div className="space-y-4 lg:col-span-8">
-            {PROFILE.about.paragraphs.map((para, idx) => (
-              <motion.p
-                key={idx}
-                initial={{ opacity: 1, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: 0.35, delay: idx * 0.05 }}
-                className="text-base leading-relaxed text-[#D0D0D8]"
-              >
-                {para}
-              </motion.p>
-            ))}
-
-            <div className="grid gap-4 pt-4 sm:grid-cols-3">
-              {PRINCIPLES.map((item, idx) => (
+          <div className="lg:col-span-7">
+            <div className="relative space-y-6 border-l border-white/15 pl-6 sm:pl-8">
+              {TIMELINE.map((item) => (
                 <motion.div
-                  key={item.code}
-                  initial={{ opacity: 1, y: 12 }}
+                  key={item.id}
+                  initial={{ opacity: 0, y: 12 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  whileHover={{ y: -4 }}
-                  viewport={{ once: true, amount: 0.3 }}
-                  transition={{ duration: 0.25, delay: idx * 0.04 }}
-                  className="border border-[#262626] bg-[#141414] p-4 transition-colors hover:border-[#C5F946]/60"
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.35 }}
+                  className="relative rounded-xl border border-white/10 bg-[#0A0A0A] p-5 transition-colors hover:border-[#CFF56A]/40"
                 >
-                  <span className="font-mono text-xs text-[#C5F946]">{item.code}</span>
-                  <h3 className="mt-1.5 font-display text-base font-semibold text-[#F1EFE7]">
-                    {item.title}
-                  </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[#B2B2BC]">{item.body}</p>
+                  <span
+                    aria-hidden="true"
+                    className="absolute -left-[31px] top-6 h-2.5 w-2.5 rounded-full bg-[#CFF56A] sm:-left-[39px]"
+                  />
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <h3 className="font-display text-lg font-semibold text-white">
+                      {item.title}
+                    </h3>
+                    <span className="font-mono text-[13px] text-[#A1A1AA]">{item.period}</span>
+                  </div>
+                  <p className="mt-1 text-sm font-medium text-[#CFF56A]">
+                    {item.organization}
+                    {item.location ? ` · ${item.location}` : ''}
+                  </p>
+                  <div className="mt-2 max-w-[65ch] space-y-1 text-[#A1A1AA]">
+                    {item.details.map((d) => (
+                      <p key={d}>{d}</p>
+                    ))}
+                  </div>
                 </motion.div>
               ))}
             </div>

@@ -16,15 +16,22 @@ export interface CaseStudySection {
   points: string[];
 }
 
+export interface ProjectScreenshot {
+  src: string;
+  alt: string;
+  caption: string;
+}
+
 export interface ProjectCaseStudy {
   slug: string;
   title: string;
   subtitle: string;
-  category: 'Distributed Systems' | 'Financial Backend' | 'AI & Backend Pipeline' | 'Full-Stack & AI';
+  category: 'Distributed Systems' | 'Financial Backend' | 'AI & Microservices' | 'Full-Stack & AI';
   timeline: string;
   featured: boolean;
   repoUrl: string;
   liveUrl?: string;
+  screenshots?: ProjectScreenshot[];
   summary: string;
   problem: string;
   solution: string;
@@ -84,7 +91,7 @@ export const PROFILE = {
   email: 'akanshtiwary2k05@gmail.com',
   github: 'https://github.com/AkanshtTiwary',
   linkedin: 'https://www.linkedin.com/in/akansh-tiwary2526',
-  headline: 'I engineer reliable backends, full-stack products & AI pipelines.',
+  headline: 'Engineering reliable backends & AI systems.',
   heroIntro:
     'Final-year CS engineer building microservices, ACID financial ledgers, and grounded LLM systems that solve real problems.',
   about: {
@@ -99,54 +106,43 @@ export const PROFILE = {
 export const SKILL_GROUPS: SkillGroup[] = [
   {
     id: 'backend',
-    category: 'Backend & API Architecture',
-    description: 'Designing modular REST APIs, API gateways, RBAC, and fault-tolerant service boundaries.',
-    items: ['Node.js', 'Express.js', 'Python', 'FastAPI', 'REST APIs', 'Microservices', 'API Gateway', 'JWT & RBAC'],
+    category: 'Backend',
+    description: 'REST APIs, microservices, API gateways, RBAC, and ACID data modeling.',
+    items: ['Node.js', 'Express.js', 'Python', 'FastAPI', 'MongoDB', 'Redis', 'RabbitMQ', 'BullMQ', 'JWT & RBAC'],
     linkedProjects: [
       { title: 'ServiQ', slug: 'serviq' },
       { title: 'Backend Ledger', slug: 'backend-ledger' },
       { title: '1MinSpeaker', slug: '1minspeaker' },
-    ],
-  },
-  {
-    id: 'data-messaging',
-    category: 'Databases, Transactions & Messaging',
-    description: 'ACID transaction modeling, aggregation pipelines, idempotency, and asynchronous event buses.',
-    items: ['MongoDB', 'Mongoose', 'SQLite / SQLAlchemy', 'Redis', 'RabbitMQ', 'BullMQ'],
-    linkedProjects: [
-      { title: 'ServiQ', slug: 'serviq' },
-      { title: 'Backend Ledger', slug: 'backend-ledger' },
-    ],
-  },
-  {
-    id: 'ai',
-    category: 'AI & Agentic Systems',
-    description: 'Integrating LLMs with deterministic evaluation, structured JSON outputs, and RAG pipelines.',
-    items: ['LangChain', 'Multi-Agent Systems', 'Multi-LLM Orchestration', 'LangGraph (familiar)', 'Anthropic Claude API', 'Deepgram Nova-2'],
-    linkedProjects: [
-      { title: '1MinSpeaker', slug: '1minspeaker' },
-      { title: 'ServiQ', slug: 'serviq' },
-      { title: 'Edvora', slug: 'edvora' },
     ],
   },
   {
     id: 'frontend',
-    category: 'Frontend & Full-Stack Delivery',
-    description: 'Type-safe React interfaces connected cleanly to backend services and real-time workflows.',
+    category: 'Frontend',
+    description: 'Type-safe React interfaces connected cleanly to backend APIs.',
     items: ['TypeScript', 'JavaScript', 'React.js', 'Tailwind CSS', 'HTML5 / CSS3'],
     linkedProjects: [
       { title: 'ServiQ', slug: 'serviq' },
-      { title: 'Edvora', slug: 'edvora' },
+      { title: 'FreakyTravellers', slug: 'freakytravellers' },
+    ],
+  },
+  {
+    id: 'ai',
+    category: 'AI',
+    description: 'Deterministic evaluation paired with structured LLM and agentic workflows.',
+    items: ['LangChain', 'Multi-Agent Systems', 'Multi-LLM Orchestration', 'LangGraph (familiar)', 'Anthropic Claude', 'Deepgram Nova-2'],
+    linkedProjects: [
+      { title: '1MinSpeaker', slug: '1minspeaker' },
+      { title: 'ServiQ', slug: 'serviq' },
     ],
   },
   {
     id: 'devops',
-    category: 'DevOps, Cloud & Core CS',
-    description: 'Containerized deployments, CI/CD basics, and strong algorithmic problem-solving foundations.',
-    items: ['C++', 'C', 'Docker', 'Jenkins', 'Git & GitHub', 'Postman', 'Vercel / Netlify'],
+    category: 'DevOps',
+    description: 'Containerized services, CI/CD pipelines, and core systems fundamentals.',
+    items: ['Docker', 'Jenkins', 'Git & GitHub', 'Postman', 'Vercel / Netlify', 'C++ / C'],
     linkedProjects: [
       { title: 'ServiQ', slug: 'serviq' },
-      { title: 'Edvora', slug: 'edvora' },
+      { title: 'FreakyTravellers', slug: 'freakytravellers' },
     ],
   },
 ];
@@ -301,62 +297,126 @@ export const PROJECTS: ProjectCaseStudy[] = [
     slug: '1minspeaker',
     title: '1MinSpeaker — AI English Speaking Coach',
     subtitle: 'FastAPI + Deepgram Nova-2 + Claude pipeline combining deterministic speech metrics with structured LLM coaching',
-    category: 'AI & Backend Pipeline',
+    category: 'AI & Microservices',
     timeline: '2026',
     featured: true,
     repoUrl: 'https://github.com/AkanshtTiwary/1MinSpeaker',
     summary:
-      'An IELTS-style speaking practice application that records 60–120s audio in the browser, transcribes speech with Deepgram Nova-2, computes deterministic delivery metrics in Python, and generates strict-JSON coaching feedback via Anthropic Claude.',
+      'An IELTS-style speaking practice app that records 60–120s audio, transcribes with Deepgram Nova-2, computes deterministic delivery metrics in Python, and generates strict-JSON coaching via Anthropic Claude.',
     problem:
-      'Purely LLM-based speaking coaches often hallucinate pacing or filler-word counts because language models cannot accurately measure audio timing from raw text alone.',
+      'Purely LLM-based speaking coaches hallucinate pacing or filler-word counts because language models cannot accurately measure audio timing from raw text alone.',
     solution:
-      'Separated measurement from coaching: Deepgram Nova-2 preserves word-level timestamps and filler words, Python computes deterministic WPM and pause/filler metrics, and Claude receives those verified metrics to produce strict JSON feedback.',
+      'Separated measurement from coaching: Deepgram Nova-2 preserves word timestamps and filler words, Python computes deterministic WPM and filler metrics, and Claude produces strict JSON feedback.',
     contribution:
-      'Built the FastAPI backend, SQLAlchemy/SQLite persistence layer, Deepgram transcription integration, deterministic metric engine, and Claude structured-output prompt pipeline.',
-    stack: ['Python', 'FastAPI', 'SQLAlchemy', 'SQLite', 'Deepgram Nova-2', 'Anthropic Claude', 'REST API'],
+      'Built the FastAPI backend, SQLAlchemy/SQLite persistence, Deepgram integration, deterministic metric engine, and Claude structured-output prompt pipeline.',
+    stack: ['Python', 'FastAPI', 'SQLAlchemy', 'SQLite', 'Deepgram Nova-2', 'Anthropic Claude'],
     highlights: [
       'Browser audio capture -> FastAPI upload -> Deepgram Nova-2 word-timestamp transcription',
-      'Deterministic Python delivery metrics (speech rate, filler words, duration) before LLM call',
-      'Strict JSON schema coaching feedback via Anthropic Claude API',
-      'Attempt history and progress tracking persisted in SQLite via SQLAlchemy ORM',
+      'Deterministic Python delivery metrics (WPM, filler words, duration) before LLM call',
+      'Strict JSON coaching feedback via Anthropic Claude API persisted in SQLite',
     ],
     diagram: {
       title: 'Hybrid Deterministic + LLM Coaching Pipeline',
       nodes: [
-        { id: 'audio', label: 'Browser Audio', sublabel: '60–120s Speech Capture', layer: 'client' },
+        { id: 'audio', label: 'Browser Audio', sublabel: '60–120s Capture', layer: 'client' },
         { id: 'api', label: 'FastAPI Backend', sublabel: 'Upload & Orchestration', layer: 'gateway' },
-        { id: 'dg', label: 'Deepgram Nova-2', sublabel: 'Word Timestamps + Fillers', layer: 'ai' },
-        { id: 'py', label: 'Python Metrics', sublabel: 'Deterministic WPM & Pauses', layer: 'service' },
+        { id: 'dg', label: 'Deepgram Nova-2', sublabel: 'Timestamps + Fillers', layer: 'ai' },
+        { id: 'py', label: 'Python Metrics', sublabel: 'WPM & Pauses', layer: 'service' },
         { id: 'claude', label: 'Anthropic Claude', sublabel: 'Strict JSON Feedback', layer: 'ai' },
-        { id: 'sqlite', label: 'SQLite / SQLAlchemy', sublabel: 'Progress History', layer: 'data' },
+        { id: 'sqlite', label: 'SQLite', sublabel: 'Attempt History', layer: 'data' },
       ],
       edges: [
-        { from: 'audio', to: 'api', label: 'Multipart Audio' },
+        { from: 'audio', to: 'api', label: 'Audio' },
         { from: 'api', to: 'dg', label: 'Transcribe' },
-        { from: 'dg', to: 'py', label: 'Word Array' },
-        { from: 'py', to: 'claude', label: 'Verified Metrics' },
-        { from: 'claude', to: 'sqlite', label: 'Save Attempt' },
+        { from: 'dg', to: 'py', label: 'Words' },
+        { from: 'py', to: 'claude', label: 'Metrics' },
+        { from: 'claude', to: 'sqlite', label: 'Save' },
       ],
     },
     deepDive: [
       {
-        title: 'AI Pipeline & Problem Formulation',
+        title: 'AI Pipeline & Deterministic Grounding',
         points: [
-          'Rather than asking an LLM to guess speaking speed or filler frequency, Deepgram Nova-2 is configured to retain filler words and exact word-level timestamps.',
-          'Deterministic Python functions compute speaking rate (WPM), filler density, and pacing before invoking Anthropic Claude.',
-        ],
-      },
-      {
-        title: 'Reliability, Structured Outputs & Limitations',
-        points: [
-          'Enforced strict JSON coaching responses from Claude so the frontend renders predictable rubric scores and actionable tips without brittle text parsing.',
-          'Current scope is an MVP backed by SQLite; scaling to high concurrent audio uploads would require moving audio processing to an async worker queue (e.g., Redis/BullMQ).',
+          'Deepgram Nova-2 retains filler words and exact word-level timestamps so Python computes speaking rate (WPM) and filler density deterministically before calling Claude.',
+          'Enforced strict JSON coaching responses from Claude for predictable rubric rendering.',
         ],
       },
     ],
     outcomes: [
       'Eliminated LLM metric hallucination by grounding coaching feedback in deterministic Python calculations.',
-      'End-to-end attempt history stored in SQLite for longitudinal speaking improvement.',
+    ],
+  },
+  {
+    slug: 'freakytravellers',
+    title: 'FreakyTravellers — AI Budget Trip Planner',
+    subtitle: 'Microservices-based travel & budget optimizer with API Gateway, Auth/OTP, AI itinerary generation, and live Vercel deployment',
+    category: 'AI & Microservices',
+    timeline: '2025',
+    featured: false,
+    repoUrl: 'https://github.com/AkanshtTiwary/FreakyTravellers',
+    liveUrl: 'https://freaky-travellers.vercel.app',
+    screenshots: [
+      {
+        src: '/freaky-hero.jpg',
+        alt: 'FreakyTravellers live trip planner hero and search interface',
+        caption: 'Live Hero & Trip Search (From, To, Budget, Travelers, Days) — freaky-travellers.vercel.app',
+      },
+      {
+        src: '/freaky-features.png',
+        alt: 'FreakyTravellers budget optimization and transport features grid',
+        caption: 'Budget Optimization, Cheapest Transport & Smart Suggestions UI',
+      },
+    ],
+    summary:
+      'Refactored from a monolith into a Dockerized microservices travel platform combining an API Gateway, Auth Service (JWT, OTP, Google OAuth), AI-powered Travel Service, and Train Service.',
+    problem:
+      'Planning multi-day trips on a strict budget requires balancing transport costs, stay options, and itineraries—and monolithic backends make transport/auth scaling harder.',
+    solution:
+      'Split the platform into dedicated microservices behind an API Gateway (Port 5000): Auth Service (JWT + OTP + Google OAuth), Travel Service (AI itinerary & budget allocation), and Train Service.',
+    contribution:
+      'Architected the microservices refactor, API Gateway routing, Auth/OTP/OAuth flows, AI itinerary & budget optimizer, Docker Compose setup, and live Vercel frontend.',
+    stack: ['JavaScript', 'React', 'Node.js', 'Express', 'Microservices', 'JWT & Google OAuth', 'Docker', 'Vercel'],
+    highlights: [
+      'API Gateway (Port 5000) with health monitoring, service discovery, and request routing',
+      'Auth Service with JWT, OTP verification, Google OAuth, and password reset',
+      'AI-powered Travel Service for budget allocation, itinerary generation & Train Service search',
+      'Deployed live on Vercel with Tier-1 city budget optimization and transport matching',
+    ],
+    diagram: {
+      title: 'FreakyTravellers Microservices Architecture',
+      nodes: [
+        { id: 'client', label: 'React Client', sublabel: 'Budget Search & 25+ Cities', layer: 'client' },
+        { id: 'gw', label: 'API Gateway', sublabel: 'Port 5000 • Routing & Health', layer: 'gateway' },
+        { id: 'auth', label: 'Auth Service', sublabel: 'Port 5001 • JWT, OTP & OAuth', layer: 'service' },
+        { id: 'travel', label: 'Travel + AI Service', sublabel: 'Port 5002 • Itinerary & Budget', layer: 'ai' },
+        { id: 'train', label: 'Train Service', sublabel: 'Port 5003 • Transport Search', layer: 'service' },
+      ],
+      edges: [
+        { from: 'client', to: 'gw', label: 'HTTPS' },
+        { from: 'gw', to: 'auth', label: 'Verify JWT/OAuth' },
+        { from: 'gw', to: 'travel', label: 'Optimize Budget' },
+        { from: 'gw', to: 'train', label: 'Transport Query' },
+      ],
+    },
+    deepDive: [
+      {
+        title: 'Monolith-to-Microservices Refactor',
+        points: [
+          'Separated client-facing routing into a central API Gateway (Port 5000) with service discovery and health monitoring.',
+          'Isolated Auth (Port 5001), Travel & AI planning (Port 5002), and Train search (Port 5003) with Docker Compose orchestration.',
+        ],
+      },
+      {
+        title: 'Budget Optimization & Auth Flows',
+        points: [
+          'Implemented JWT authentication, OTP verification, and Google OAuth in the Auth Service.',
+          'Built budget-first itinerary generation that allocates transport and trip costs without rejecting tight-budget queries.',
+        ],
+      },
+    ],
+    outcomes: [
+      'Deployed live at freaky-travellers.vercel.app with interactive trip search across 25 destinations.',
+      'Documented full microservices topology and Docker environment configuration in MICROSERVICES.md.',
     ],
   },
   {
@@ -421,12 +481,11 @@ export const SUPPORTING_PROJECTS: SupportingProject[] = [
     repoUrl: 'https://github.com/AkanshtTiwary/RAG-Based-Mini-PDF-Question-Answering-Chatbot',
   },
   {
-    title: 'FreakyTravellers — Budget Trip Planner',
+    title: '1MinSpeaker — AI Speaking Coach',
     description:
-      'Full-stack travel planner optimizing trip itineraries around user budget constraints, deployed live on Vercel.',
-    stack: ['JavaScript', 'React', 'Vercel'],
-    repoUrl: 'https://github.com/AkanshtTiwary/FreakyTravellers',
-    liveUrl: 'https://freaky-travellers.vercel.app',
+      'FastAPI + Deepgram Nova-2 + Anthropic Claude coaching pipeline combining deterministic Python speech metrics with strict JSON feedback.',
+    stack: ['Python', 'FastAPI', 'Deepgram', 'Claude'],
+    repoUrl: 'https://github.com/AkanshtTiwary/1MinSpeaker',
   },
 ];
 
@@ -473,6 +532,12 @@ export const TIMELINE: TimelineItem[] = [
       'Completed secondary and higher secondary education in Jharkhand with Physics, Chemistry, and Mathematics.',
     ],
   },
+];
+
+export const LANGUAGES: { name: string; level?: string }[] = [
+  { name: 'English' },
+  { name: 'Hindi' },
+  { name: 'German', level: 'A2' },
 ];
 
 export const CERTIFICATES: Certificate[] = [

@@ -1,154 +1,143 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
-import { ArrowRight, ExternalLink } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ExternalLink } from 'lucide-react';
 import { GitHubIcon } from './BrandIcons';
-import { PROJECTS, SUPPORTING_PROJECTS } from '../data/portfolio';
+import { PROJECTS } from '../data/portfolio';
+import VerticalCutReveal from './fancy/VerticalCutReveal';
+import ComesInGoesOutUnderline from './fancy/UnderlineLink';
+import LetterSwapPingPong from './fancy/LetterSwapPingPong';
 
 export function ProjectsSection() {
+  const selectedProjects = PROJECTS.filter((p) => p.featured).slice(0, 3);
+
   return (
-    <section id="projects" className="border-b border-[#242424] py-14 sm:py-20">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-3 border-b border-[#242424] pb-6 sm:flex-row sm:items-end">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#C5F946]">
-              03 · Featured Work
-            </p>
-            <h2 className="mt-2 font-display text-3xl font-bold text-[#F1EFE7] sm:text-4xl">
-              Selected Case Studies
-            </h2>
-          </div>
-          <p className="text-sm text-[#B2B2BC]">
-            Scan highlights here — click any project for full architecture.
-          </p>
-        </div>
-
-        <div className="mt-8 grid gap-6 lg:grid-cols-2">
-          {PROJECTS.map((project, index) => (
-            <motion.article
-              key={project.slug}
-              initial={{ opacity: 1, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              whileHover={{ y: -4 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.25, delay: index * 0.03 }}
-              className="group flex flex-col justify-between border border-[#282828] bg-[#131313] p-6 transition-colors hover:border-[#C5F946]/60"
+    <section
+      id="projects"
+      className="border-t border-white/10 bg-black py-16 text-white lg:py-[120px]"
+    >
+      <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
+        <div className="max-w-[65ch]">
+          <p className="text-sm font-medium text-[#CFF56A]">Selected work</p>
+          <h2 className="mt-2 font-display text-3xl font-bold text-white sm:text-4xl">
+            <VerticalCutReveal
+              splitBy="words"
+              staggerDuration={0.04}
+              transition={{ type: 'spring', stiffness: 200, damping: 24 }}
             >
-              <div>
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="border border-[#C5F946]/40 bg-[#C5F946]/10 px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-wider text-[#C5F946]">
-                    {project.category}
-                  </span>
-                  <span className="font-mono text-xs text-[#8E8E8E]">{project.timeline}</span>
-                </div>
-
-                <h3 className="mt-4 font-display text-xl font-bold text-[#F1EFE7] sm:text-2xl">
-                  <Link
-                    to={`/projects/${project.slug}`}
-                    className="transition-colors group-hover:text-[#C5F946]"
-                  >
-                    {project.title}
-                  </Link>
-                </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-[#B8B8C4]">{project.subtitle}</p>
-
-                <ul className="mt-4 space-y-2">
-                  {project.highlights.slice(0, 3).map((item) => (
-                    <li key={item} className="flex items-start gap-2.5 text-sm leading-relaxed text-[#DCDCE2]">
-                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 bg-[#C5F946]" aria-hidden="true" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="mt-5 flex flex-wrap gap-1.5">
-                  {project.stack.slice(0, 6).map((tech) => (
-                    <span
-                      key={tech}
-                      className="border border-[#2A2A2A] bg-[#1A1A1A] px-2 py-0.5 font-mono text-[11px] text-[#CCCCCC]"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="mt-6 flex flex-wrap items-center gap-2.5 border-t border-[#242424] pt-4">
-                <Link
-                  to={`/projects/${project.slug}`}
-                  className="inline-flex items-center gap-2 bg-[#F4F3EE] px-4 py-2 text-xs font-semibold text-[#0C0C0C] transition-colors hover:bg-[#C5F946]"
-                >
-                  <span>Case Study</span>
-                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-                </Link>
-
-                <a
-                  href={project.repoUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 border border-[#2E2E2E] px-3 py-2 font-mono text-xs text-[#D4D4D4] transition-colors hover:border-[#C5F946] hover:text-[#C5F946]"
-                >
-                  <GitHubIcon className="h-3.5 w-3.5" />
-                  <span>Code</span>
-                </a>
-
-                {project.liveUrl && (
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 border border-[#2E2E2E] px-3 py-2 font-mono text-xs text-[#C5F946] transition-colors hover:border-[#C5F946]"
-                  >
-                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Live</span>
-                  </a>
-                )}
-              </div>
-            </motion.article>
-          ))}
+              Systems built for reliability and clarity
+            </VerticalCutReveal>
+          </h2>
         </div>
 
-        {/* Supporting Projects */}
-        <div className="mt-10">
-          <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-[#8E8E8E]">
-            More Repositories
-          </h3>
-          <div className="mt-3 grid gap-4 sm:grid-cols-2">
-            {SUPPORTING_PROJECTS.map((item) => (
-              <motion.div
-                key={item.title}
-                whileHover={{ y: -2 }}
-                transition={{ duration: 0.2 }}
-                className="flex items-center justify-between gap-4 border border-[#242424] bg-[#121212] p-4"
+        <div className="mt-14 space-y-16 lg:space-y-20">
+          {selectedProjects.map((project, index) => {
+            const isReversed = index % 2 === 1;
+
+            return (
+              <motion.article
+                key={project.slug}
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                className="group grid gap-10 border-t border-white/15 pt-12 lg:grid-cols-12 lg:gap-12"
               >
-                <div className="min-w-0">
-                  <h4 className="font-display text-sm font-semibold text-[#F1EFE7]">{item.title}</h4>
-                  <p className="mt-1 truncate text-xs text-[#9A9A9A]">{item.description}</p>
-                </div>
-                <div className="flex shrink-0 items-center gap-3">
-                  <a
-                    href={item.repoUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1 font-mono text-xs text-[#F1EFE7] hover:text-[#C5F946]"
-                  >
-                    <GitHubIcon className="h-3.5 w-3.5" />
-                    <span>Repo</span>
-                  </a>
-                  {item.liveUrl && (
+                {/* Left/Alternating Column */}
+                <div className={`lg:col-span-5 ${isReversed ? 'lg:order-2' : ''}`}>
+                  <p className="font-mono text-[13px] text-[#CFF56A]">
+                    0{index + 1} · {project.category} · {project.timeline}
+                  </p>
+                  <h3 className="mt-3 font-display text-2xl font-bold text-white sm:text-3xl">
+                    <Link
+                      to={`/projects/${project.slug}`}
+                      className="transition-colors group-hover:text-[#CFF56A]"
+                    >
+                      {project.title}
+                    </Link>
+                  </h3>
+                  <p className="mt-3 max-w-[65ch] text-[#A1A1AA]">{project.subtitle}</p>
+
+                  {/* Compact Architecture Flow Strip */}
+                  <div className="mt-6 rounded-xl border border-white/10 bg-[#0A0A0A] p-4 transition-colors group-hover:border-[#CFF56A]/35">
+                    <p className="font-mono text-[13px] text-white/60">Architecture flow</p>
+                    <div className="mt-3 flex flex-wrap items-center gap-2">
+                      {project.diagram.nodes.slice(0, 4).map((node, i, arr) => (
+                        <span key={node.id} className="inline-flex items-center gap-2">
+                          <span className="rounded-md border border-white/10 bg-black px-2.5 py-1 font-mono text-[13px] text-white/90">
+                            {node.label}
+                          </span>
+                          {i < arr.length - 1 && (
+                            <ArrowRight className="h-3.5 w-3.5 text-[#CFF56A]" aria-hidden="true" />
+                          )}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="mt-6 flex flex-wrap items-center gap-5">
+                    <Link
+                      to={`/projects/${project.slug}`}
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[#CFF56A] px-4 py-2 text-sm font-medium text-[#161616] transition-colors hover:bg-white"
+                    >
+                      <LetterSwapPingPong label="Read case study" staggerFrom="first" />
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+
                     <a
-                      href={item.liveUrl}
+                      href={project.repoUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1 font-mono text-xs text-[#C5F946] hover:underline"
+                      className="inline-flex items-center gap-1.5 text-base font-medium text-white hover:text-[#CFF56A]"
                     >
-                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Live</span>
+                      <GitHubIcon className="h-4 w-4" />
+                      <ComesInGoesOutUnderline as="span">GitHub</ComesInGoesOutUnderline>
                     </a>
-                  )}
+
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1.5 text-base font-medium text-white hover:text-[#CFF56A]"
+                      >
+                        <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                        <ComesInGoesOutUnderline as="span">Live</ComesInGoesOutUnderline>
+                      </a>
+                    )}
+                  </div>
                 </div>
-              </motion.div>
-            ))}
-          </div>
+
+                {/* Right/Alternating Column */}
+                <div className={`space-y-6 lg:col-span-7 ${isReversed ? 'lg:order-1' : ''}`}>
+                  <div className="max-w-[65ch]">
+                    <h4 className="font-display text-base font-semibold text-white">Problem</h4>
+                    <p className="mt-1.5 text-[#A1A1AA]">{project.problem}</p>
+                  </div>
+
+                  <div className="max-w-[65ch]">
+                    <h4 className="font-display text-base font-semibold text-white">What I built</h4>
+                    <p className="mt-1.5 text-[#A1A1AA]">{project.solution}</p>
+                  </div>
+
+                  <div className="max-w-[65ch]">
+                    <h4 className="font-display text-base font-semibold text-white">Key decision</h4>
+                    <p className="mt-1.5 text-[#A1A1AA]">{project.contribution}</p>
+                  </div>
+
+                  <div className="flex flex-wrap gap-2 pt-2">
+                    {project.stack.map((tech) => (
+                      <span
+                        key={tech}
+                        className="rounded-md border border-white/10 bg-[#0A0A0A] px-2.5 py-1 font-mono text-[13px] text-[#D4D4D8] transition-colors hover:border-[#CFF56A]/50 hover:text-[#CFF56A]"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </motion.article>
+            );
+          })}
         </div>
       </div>
     </section>

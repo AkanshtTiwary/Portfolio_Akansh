@@ -1,15 +1,15 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion, useScroll, useSpring } from 'motion/react';
-import { FileText, Menu, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
+import LetterSwapPingPong from './fancy/LetterSwapPingPong';
 
 const NAV_ITEMS = [
   { id: 'home', label: 'Home' },
+  { id: 'projects', label: 'Work' },
   { id: 'about', label: 'About' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'playground', label: 'Playground' },
+  { id: 'skills', label: 'Skills' },
   { id: 'contact', label: 'Contact' },
 ];
 
@@ -19,7 +19,7 @@ export function Navbar() {
   const location = useLocation();
   const navigate = useNavigate();
   const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, { stiffness: 260, damping: 32, restDelta: 0.001 });
+  const scaleX = useSpring(scrollYProgress, { stiffness: 260, damping: 30, restDelta: 0.001 });
 
   const isHome = location.pathname === '/';
 
@@ -63,23 +63,23 @@ export function Navbar() {
   };
 
   return (
-    <header className="no-print sticky top-0 z-40 border-b border-[#262626] bg-[#0C0C0C]/90 backdrop-blur-md">
+    <header className="no-print sticky top-0 z-40 border-b border-white/10 bg-black/85 text-white backdrop-blur-md">
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
 
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-[1200px] items-center justify-between px-5 py-3.5 sm:px-8">
         <Link
           to="/"
-          className="group flex items-center gap-2.5 font-display text-sm font-semibold tracking-tight text-[#F4F3EE]"
+          className="group flex items-center gap-2.5 font-display text-base font-bold tracking-tight text-white"
           aria-label="Akansh Tiwary — Home"
         >
-          <span className="h-2.5 w-2.5 rounded-full bg-[#C5F946] transition-transform group-hover:scale-125" />
-          <span>{PROFILE.wordmark}</span>
+          <span className="h-2 w-2 rounded-full bg-[#CFF56A] transition-transform group-hover:scale-125" />
+          <span>{PROFILE.name}</span>
         </Link>
 
         {/* Desktop Nav */}
-        <nav aria-label="Primary navigation" className="hidden items-center gap-1 lg:flex">
+        <nav aria-label="Primary navigation" className="hidden items-center gap-6 md:flex">
           {NAV_ITEMS.map((item) => {
             const isActive = isHome && activeSection === item.id;
             return (
@@ -87,17 +87,20 @@ export function Navbar() {
                 key={item.id}
                 type="button"
                 onClick={() => handleNavClick(item.id)}
-                className={`relative px-3.5 py-1.5 text-sm font-medium transition-colors ${
-                  isActive ? 'text-[#C5F946]' : 'text-[#B4B4BE] hover:text-[#F4F3EE]'
+                className={`relative py-1 text-sm font-medium transition-colors ${
+                  isActive ? 'text-[#CFF56A]' : 'text-white/75 hover:text-white'
                 }`}
               >
-                {item.label}
+                {item.label === 'Home' ? (
+                  item.label
+                ) : (
+                  <LetterSwapPingPong label={item.label} staggerFrom="first" />
+                )}
                 {isActive && (
                   <motion.span
-                    layoutId="nav-active-underline"
-                    aria-hidden="true"
-                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                    className="absolute inset-x-3 -bottom-[15px] h-[2px] bg-[#C5F946]"
+                    layoutId="nav-underline"
+                    transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+                    className="absolute inset-x-0 -bottom-[15px] h-[2px] bg-[#CFF56A]"
                   />
                 )}
               </button>
@@ -108,16 +111,15 @@ export function Navbar() {
         <div className="flex items-center gap-3">
           <Link
             to="/resume"
-            className="inline-flex items-center gap-2 border border-[#C5F946] bg-[#C5F946]/10 px-4 py-2 text-xs font-semibold text-[#C5F946] transition-colors hover:bg-[#C5F946] hover:text-[#0C0C0C]"
+            className="inline-flex items-center rounded-full bg-[#CFF56A] px-4 py-1.5 text-sm font-medium text-[#161616] transition-colors hover:bg-white"
           >
-            <FileText className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Resume</span>
+            Resume
           </Link>
 
           <button
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
-            className="inline-flex h-10 w-10 items-center justify-center border border-[#282828] text-[#F1EFE7] lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center text-white md:hidden"
             aria-expanded={mobileOpen}
             aria-controls="mobile-menu"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
@@ -131,7 +133,7 @@ export function Navbar() {
       <motion.div
         aria-hidden="true"
         style={{ scaleX }}
-        className="h-[2px] origin-left bg-[#C5F946]"
+        className="h-[2px] origin-left bg-[#CFF56A]"
       />
 
       {/* Mobile Nav Drawer */}
@@ -139,7 +141,7 @@ export function Navbar() {
         <nav
           id="mobile-menu"
           aria-label="Mobile navigation"
-          className="border-t border-[#262626] bg-[#111111] px-4 py-4 lg:hidden"
+          className="border-t border-white/10 bg-black px-5 py-4 md:hidden"
         >
           <ul className="flex flex-col gap-1">
             {NAV_ITEMS.map((item) => {
@@ -149,12 +151,11 @@ export function Navbar() {
                   <button
                     type="button"
                     onClick={() => handleNavClick(item.id)}
-                    className={`flex w-full items-center justify-between px-3 py-3 text-left text-sm font-medium ${
-                      isActive ? 'bg-[#C5F946]/10 text-[#C5F946]' : 'text-[#D4D4D4] hover:bg-[#1C1C1C]'
+                    className={`flex w-full items-center justify-between py-2.5 text-left text-base font-medium ${
+                      isActive ? 'text-[#CFF56A]' : 'text-white/80 hover:text-white'
                     }`}
                   >
                     <span>{item.label}</span>
-                    {isActive && <span className="h-1.5 w-1.5 rounded-full bg-[#C5F946]" />}
                   </button>
                 </li>
               );
