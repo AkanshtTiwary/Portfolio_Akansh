@@ -1,39 +1,23 @@
-# Akansh Tiwary — Portfolio (`Engineering in Motion`)
+# Akansh Tiwary · [Portfolio](https://myportfolio-sand-tau-14.vercel.app)
 
-Personal engineering portfolio built with **React**, **TypeScript**, **Vite**, **Tailwind CSS**, and **Motion**.
+A React and TypeScript portfolio with project case studies, interactive request diagrams and a résumé page. It covers FreakyTravellers, 1MinSpeaker and maintenance work on [AryanCodeWizard’s ServiQ](https://github.com/AryanCodeWizard/Serviq).
 
-## Stack & Trade-offs
+## Run locally
 
-- **React 19 + TypeScript + Vite**: Fast local iteration, strict type safety for centralized portfolio data, and lightweight static bundle output (`dist/`).
-- **Tailwind CSS v4 (`@tailwindcss/vite`)**: Utility-first styling with design tokens in `src/index.css` (`#0C0C0C` obsidian, `#F1EFE7` off-white, `#C5F946` electric lime).
-- **Motion (`motion/react`)**: Selective GPU-composited (`transform`/`opacity`) animations wrapped in `<MotionConfig reducedMotion="user">` so `prefers-reduced-motion` is respected automatically.
-- **Static Deployment Ready**: Includes `vercel.json` SPA rewrites and cache headers; works out of the box on Vercel, Netlify, or Cloudflare Pages with zero backend dependencies.
+Use Node.js 22.12+ and npm.
 
-## Local Development
-
-```bash
-npm install
+```sh
+npm ci
 npm run dev
 ```
 
-## Type Check, Lint & Production Build
+Open [localhost:5173](http://localhost:5173). The site uses Vite, Tailwind CSS and Motion. No environment secrets or backend server are required. Run `npm run build` to create `dist/` and `npm run preview` to inspect the build.
 
-```bash
-npm run lint
-npm run build
-npm run preview
-```
+## Edit the site
 
-## Updating Content
+- [Portfolio data](src/data/portfolio.ts) supplies project descriptions, diagrams and contact links.
+- `/projects/:slug` displays a case study. Keep [the sitemap](public/sitemap.xml) in sync with the routes.
+- The ServiQ walkthrough simulates the registration email flow in the browser.
+- [Vercel rewrites](vercel.json) support direct navigation to client routes.
 
-All personal info, skills, case studies, architecture diagrams, timeline items, and certificates live in a single typed file:
-
-- [`src/data/portfolio.ts`](src/data/portfolio.ts)
-
-To add a new project case study, append an entry to `PROJECTS` in `src/data/portfolio.ts` and add its `/projects/<slug>` URL to `public/sitemap.xml`.
-
-## Deployment (Vercel)
-
-1. Push this repository to GitHub.
-2. Import the project in Vercel (`Framework Preset: Vite`, `Build Command: npm run build`, `Output Directory: dist`).
-3. `vercel.json` automatically handles client-side route rewrites (`/projects/:slug`, `/resume`).
+![FreakyTravellers search screen used in the trip planner case study](public/freaky-hero.jpg)

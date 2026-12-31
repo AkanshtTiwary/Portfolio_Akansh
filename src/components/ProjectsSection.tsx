@@ -24,7 +24,7 @@ export function ProjectsSection() {
               staggerDuration={0.04}
               transition={{ type: 'spring', stiffness: 200, damping: 24 }}
             >
-              Systems built for reliability and clarity
+              Projects and maintenance work
             </VerticalCutReveal>
           </h2>
         </div>
@@ -115,12 +115,12 @@ export function ProjectsSection() {
                   </div>
 
                   <div className="max-w-[65ch]">
-                    <h4 className="font-display text-base font-semibold text-white">What I built</h4>
+                    <h4 className="font-display text-base font-semibold text-white">How it works</h4>
                     <p className="mt-1.5 text-[#A1A1AA]">{project.solution}</p>
                   </div>
 
                   <div className="max-w-[65ch]">
-                    <h4 className="font-display text-base font-semibold text-white">Key decision</h4>
+                    <h4 className="font-display text-base font-semibold text-white">My role</h4>
                     <p className="mt-1.5 text-[#A1A1AA]">{project.contribution}</p>
                   </div>
 
