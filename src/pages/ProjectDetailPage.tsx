@@ -64,6 +64,9 @@ export function ProjectDetailPage() {
               <GitHubIcon className="h-4 w-4" />
               <span>View Repository</span>
             </a>
+            {project.slug === 'serviq' && (
+              <a className="text-[#CFF56A] underline" href="https://github.com/AryanCodeWizard/Serviq">Original project by AryanCodeWizard</a>
+            )}
             {project.liveUrl && (
               <a
                 href={project.liveUrl}
@@ -114,11 +117,11 @@ export function ProjectDetailPage() {
             <p className="mt-2 max-w-[65ch] text-[#A1A1AA]">{project.problem}</p>
           </div>
           <div>
-            <h2 className="font-display text-lg font-bold text-white">What I built</h2>
+            <h2 className="font-display text-lg font-bold text-white">How it works</h2>
             <p className="mt-2 max-w-[65ch] text-[#A1A1AA]">{project.solution}</p>
           </div>
           <div>
-            <h2 className="font-display text-lg font-bold text-white">Key decision</h2>
+            <h2 className="font-display text-lg font-bold text-white">My role</h2>
             <p className="mt-2 max-w-[65ch] text-[#A1A1AA]">{project.contribution}</p>
           </div>
         </section>
@@ -151,7 +154,7 @@ export function ProjectDetailPage() {
             </div>
           </div>
           <div>
-            <h2 className="font-display text-lg font-bold text-white">Verified Outcomes</h2>
+            <h2 className="font-display text-lg font-bold text-white">Running the project</h2>
             <ul className="mt-3 max-w-[65ch] list-disc space-y-2 pl-5 text-[#A1A1AA]">
               {project.outcomes.map((o) => (
                 <li key={o}>{o}</li>

@@ -1,7 +1,6 @@
 import { motion } from 'motion/react';
 import { PROFILE, TIMELINE } from '../data/portfolio';
 import VerticalCutReveal from './fancy/VerticalCutReveal';
-import TextHighlighter from './fancy/TextHighlighter';
 
 export function AboutSection() {
   return (
@@ -24,28 +23,7 @@ export function AboutSection() {
             </h2>
             <div className="mt-6 space-y-4">
               <p className="max-w-[65ch] text-[#A1A1AA]">
-                I focus on the engineering layer where correctness matters most:{' '}
-                <TextHighlighter
-                  highlightColor="#CFF56A"
-                  className="rounded-sm px-1 font-medium text-[#161616]"
-                >
-                  microservice isolation over RabbitMQ
-                </TextHighlighter>{' '}
-                (ServiQ),{' '}
-                <TextHighlighter
-                  highlightColor="#CFF56A"
-                  className="rounded-sm px-1 font-medium text-[#161616]"
-                >
-                  atomic double-entry transactions
-                </TextHighlighter>{' '}
-                in MongoDB (Backend Ledger), and{' '}
-                <TextHighlighter
-                  highlightColor="#CFF56A"
-                  className="rounded-sm px-1 font-medium text-[#161616]"
-                >
-                  hybrid deterministic + LLM pipelines
-                </TextHighlighter>{' '}
-                (1MinSpeaker).
+                {PROFILE.about.paragraphs[0]}
               </p>
               <p className="max-w-[65ch] text-[#A1A1AA]">
                 {PROFILE.about.paragraphs[1]}
